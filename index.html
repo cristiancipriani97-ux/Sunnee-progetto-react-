@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="giorno">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunnee – Beachwear sostenibile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">🌊 Sunnee</span>
+    <div class="nav-links">
+      <a href="#catalogo-sezione">Catalogo</a>
+      <a href="#produzione">Produzione</a>
+      <a href="#attivita-sezione">Attività</a>
+    </div>
+    <div class="temi" role="group" aria-label="Momento della giornata">
+      <button type="button" class="tema attivo" data-tema="giorno" aria-pressed="true" title="Giorno">☀️</button>
+      <button type="button" class="tema" data-tema="tramonto" aria-pressed="false" title="Tramonto">🌅</button>
+      <button type="button" class="tema" data-tema="notte" aria-pressed="false" title="Notte">🌙</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="astro" aria-hidden="true"></div>
+    <div class="stelle" aria-hidden="true"></div>
+    <div class="bolle" id="bolle" aria-hidden="true"></div>
+    <div class="barca" aria-hidden="true">⛵</div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Beachwear in plastica riciclata</p>
+      <h1>Sunnee</h1>
+      <p class="tagline">Ogni costume è una rete da pesca che torna al mare, ma sulla tua pelle.</p>
+      <div id="stats" class="stats" aria-label="Riepilogo prodotti"></div>
+    </div>
+
+    <div class="onde" aria-hidden="true">
+      <svg class="onda o1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C150 20 450 100 600 60 S1050 100 1200 60 C1350 20 1650 100 1800 60 S2250 100 2400 60 V120 H0Z"/></svg>
+      <svg class="onda o2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C150 20 450 100 600 60 S1050 100 1200 60 C1350 20 1650 100 1800 60 S2250 100 2400 60 V120 H0Z"/></svg>
+      <svg class="onda o3" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60 C150 20 450 100 600 60 S1050 100 1200 60 C1350 20 1650 100 1800 60 S2250 100 2400 60 V120 H0Z"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="catalogo-sezione">
+      <div class="titolo-sezione">
+        <h2>Catalogo</h2>
+        <div class="controlli">
+          <label class="campo">
+            <span>Cliente</span>
+            <select id="selCliente"></select>
+          </label>
+          <label class="campo">
+            <span>Stato</span>
+            <select id="filtroStato">
+              <option value="tutti">Tutti</option>
+              <option value="disponibile">Disponibili</option>
+              <option value="ordinato">Ordinati</option>
+              <option value="esaurito">Esauriti</option>
+            </select>
+          </label>
+          <button type="button" id="btnReset" class="btn ghost" title="Torna a cliente, filtri e momento della giornata iniziali">
+            ↺ Reimposta
+          </button>
+        </div>
+      </div>
+
+      <div id="filtroTipo" class="chips" role="group" aria-label="Filtra per tipo">
+        <button class="chip attivo" data-tipo="tutti">Tutti</button>
+        <button class="chip" data-tipo="costume da bagno">🩱 Costumi</button>
+        <button class="chip" data-tipo="pareo">👘 Pareo</button>
+        <button class="chip" data-tipo="cappello">👒 Cappelli</button>
+      </div>
+
+      <div id="catalogo" class="grid"></div>
+    </section>
+
+    <div class="due-colonne">
+      <section class="card">
+        <h2>Il cliente</h2>
+        <div id="infoCliente"></div>
+      </section>
+
+      <section class="card" id="produzione">
+        <h2>Produzione sostenibile</h2>
+        <div id="processo"></div>
+
+        <ol class="percorso" aria-label="Dal mare al costume">
+          <li><span>🎣</span>Reti recuperate</li>
+          <li><span>♻️</span>Rigenerate</li>
+          <li><span>🧵</span>Filato Sunnee</li>
+          <li><span>🩱</span>Costume</li>
+        </ol>
+
+        <h3>Aggiungi un prodotto</h3>
+        <form id="formProdotto" class="form">
+          <label class="campo">
+            <span>Tipo</span>
+            <select name="tipo">
+              <option value="costume da bagno">Costume da bagno</option>
+              <option value="pareo">Pareo</option>
+              <option value="cappello">Cappello</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Taglia</span>
+            <select name="taglia">
+              <option>XS</option><option>S</option><option selected>M</option>
+              <option>L</option><option>XL</option><option value="U">Unica</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Colore</span>
+            <select name="colore">
+              <option>blu oceano</option>
+              <option>sabbia</option>
+              <option>verde alga</option>
+              <option>corallo</option>
+              <option>bianco spuma</option>
+              <option>nero scoglio</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Stato</span>
+            <select name="stato">
+              <option value="disponibile">Disponibile</option>
+              <option value="esaurito">Esaurito</option>
+            </select>
+          </label>
+          <button type="submit" class="btn primario">Aggiungi alla produzione</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="card" id="attivita-sezione">
+      <div class="titolo-sezione">
+        <h2>Attività recenti</h2>
+        <button type="button" id="btnRipristina" class="btn ghost danger" title="Cancella ordini e prodotti aggiunti">
+          Ripristina dati demo
+        </button>
+      </div>
+      <ul id="attivita" class="attivita" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="sabbia">
+    <div class="conchiglie" aria-hidden="true">🐚 🦀 ⭐ 🐚 🪸 🐚</div>
+    <p>Azienda ipotetica · progetto didattico in TypeScript</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="sunnee.js"></script>
+</body>
+</html>
